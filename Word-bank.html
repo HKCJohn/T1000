@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>背词器 · 480词+U2题库</title>
+    <title>背词器 · 480词+U3题库</title>
     <style>
         * {
             margin: 0;
@@ -306,30 +306,30 @@
             background: var(--gold);
             color: #1e2b3c;
         }
-        /* U2 按钮专属高亮样式 */
-        .quiz-btn-u2 {
+        /* U3 按钮专属高亮样式 */
+        .quiz-btn-u3 {
             border-color: #2196a6;
             color: #0d6e7a;
         }
-        .quiz-btn-u2.active {
+        .quiz-btn-u3.active {
             background: #2196a6;
             border-color: #2196a6;
             color: #ffffff;
         }
-        body.theme-charcoal .quiz-btn-u2 {
+        body.theme-charcoal .quiz-btn-u3 {
             border-color: #4dd0e1;
             color: #4dd0e1;
         }
-        body.theme-charcoal .quiz-btn-u2.active {
+        body.theme-charcoal .quiz-btn-u3.active {
             background: #4dd0e1;
             border-color: #4dd0e1;
             color: #000000;
         }
-        body.theme-dark .quiz-btn-u2 {
+        body.theme-dark .quiz-btn-u3 {
             border-color: #4dd0e1;
             color: #4dd0e1;
         }
-        body.theme-dark .quiz-btn-u2.active {
+        body.theme-dark .quiz-btn-u3.active {
             background: #4dd0e1;
             border-color: #4dd0e1;
             color: #0f172a;
@@ -811,7 +811,7 @@
             padding: clamp(4px, 0.5vw, 8px) 2px;
             min-height: 28px;
         }
-        .range-grid .quiz-btn-u2 {
+        .range-grid .quiz-btn-u3 {
             font-size: clamp(0.65rem, 0.9vw, 0.78rem);
         }
 
@@ -957,11 +957,11 @@
     <!-- ===== 首页 ===== -->
     <div id="startScreen" class="screen start-card">
         <div class="logo">📚 背词器</div>
-        <div class="sub">480词 + U2题库 · 可选发音人 · 自动朗读</div>
+        <div class="sub">480词 + U3题库 · 可选发音人 · 自动朗读</div>
         <div class="option-group">
             <div class="group-title">📖 选择题库范围</div>
             <div class="range-grid" id="quizRangeSelector">
-                <div data-range="U2" class="quiz-btn quiz-btn-small quiz-btn-u2">U2</div>
+                <div data-range="U3" class="quiz-btn quiz-btn-small quiz-btn-u3">U3</div>
                 <div data-range="1" class="quiz-btn quiz-btn-small active">1-40</div>
                 <div data-range="2" class="quiz-btn quiz-btn-small">41-80</div>
                 <div data-range="3" class="quiz-btn quiz-btn-small">81-120</div>
@@ -1006,7 +1006,7 @@
         <div class="option-group">
             <div class="group-title">📖 单词本范围</div>
             <div class="range-grid" id="notebookRangeSelector">
-                <div data-range="U2" class="quiz-btn quiz-btn-small quiz-btn-u2">U2</div>
+                <div data-range="U3" class="quiz-btn quiz-btn-small quiz-btn-u3">U3</div>
                 <div data-range="1" class="quiz-btn quiz-btn-small active">1-40</div>
                 <div data-range="2" class="quiz-btn quiz-btn-small">41-80</div>
                 <div data-range="3" class="quiz-btn quiz-btn-small">81-120</div>
@@ -1035,7 +1035,7 @@
         <button class="start-btn" id="startGameBtn">✨ 开始学习 ✨</button>
         <button class="notebook-btn" id="openNotebookBtn">📖 单词本</button>
         <button class="wrongbook-btn" id="openWrongBookBtn">📕 错题本</button>
-        <footer style="margin-top:clamp(12px,2vw,20px);">🎧 点击单词发声 · 6种主题 · U2+12题库 · 配对模式</footer>
+        <footer style="margin-top:clamp(12px,2vw,20px);">🎧 点击单词发声 · 6种主题 · U3+12题库 · 配对模式</footer>
     </div>
 
     <!-- ===== 游戏界面 ===== -->
@@ -1085,7 +1085,7 @@
                 <button class="next-btn" id="matchNextBtn" disabled>➡ 下一回合</button>
             </div>
         </div>
-        <footer>📚 U2 + 12题库 · 适配手机/电脑</footer>
+        <footer>📚 U3 + 12题库 · 适配手机/电脑</footer>
     </div>
 
     <!-- ===== 单词本 ===== -->
@@ -1607,83 +1607,87 @@
             ];
 
             // ================================================================
-            // U2 题库（40单词 + 20短语 = 60条）
+            // U3 题库（40单词 + 24短语 = 64条）
             // ================================================================
-            const U2_WORDS = [
+            const U3_WORDS = [
                 // ---- 单词部分 (40) ----
-                { en: "fraud", pos: "n.", zh: "欺诈，骗局" },
-                { en: "constantly", pos: "adv.", zh: "不断地，经常地" },
-                { en: "contact", pos: "v./n.", zh: "联系，接触" },
-                { en: "convincing", pos: "adj.", zh: "令人信服的" },
-                { en: "obtain", pos: "v.", zh: "获得，得到" },
-                { en: "motive", pos: "n.", zh: "动机，目的" },
-                { en: "phishing", pos: "n.", zh: "网络钓鱼（骗取个人信息）" },
-                { en: "impersonate", pos: "v.", zh: "冒充，假扮" },
-                { en: "deception", pos: "n.", zh: "欺骗，欺诈" },
-                { en: "con", pos: "v./n.", zh: "诈骗，欺骗；骗局" },
-                { en: "account", pos: "n.", zh: "账户；解释" },
-                { en: "suspicious", pos: "adj.", zh: "怀疑的，可疑的" },
-                { en: "fake", pos: "adj./n./v.", zh: "假的；赝品；伪造" },
-                { en: "accurate", pos: "adj.", zh: "准确的，精确的" },
-                { en: "phony", pos: "adj.", zh: "假的，伪造的" },
-                { en: "operate", pos: "v.", zh: "操作，运转；动手术" },
-                { en: "luxury", pos: "n.", zh: "奢华，奢侈" },
-                { en: "community", pos: "n.", zh: "社区，群体" },
-                { en: "temporary", pos: "adj.", zh: "临时的，暂时的" },
-                { en: "perform", pos: "v.", zh: "表演，执行，履行" },
-                { en: "innocent", pos: "adj.", zh: "无辜的，无罪的" },
-                { en: "paycheck", pos: "n.", zh: "工资，薪水支票" },
-                { en: "attorney", pos: "n.", zh: "律师，代理人" },
-                { en: "transcript", pos: "n.", zh: "成绩单（复数 transcripts）" },
-                { en: "attempt", pos: "n./v.", zh: "尝试，企图" },
-                { en: "licensed", pos: "adj.", zh: "获得许可的，有执照的" },
-                { en: "genuine", pos: "adj.", zh: "真正的，真实的" },
-                { en: "recommendation", pos: "n.", zh: "推荐，建议" },
-                { en: "eventually", pos: "adv.", zh: "最终，终于" },
-                { en: "recognize", pos: "v.", zh: "认出，识别，承认" },
-                { en: "attendant", pos: "n.", zh: "服务员，乘务员" },
-                { en: "authority", pos: "n.", zh: "权威，当局（常用复数 authorities）" },
-                { en: "surroundings", pos: "n.", zh: "环境，周围的事物" },
-                { en: "federal", pos: "adj.", zh: "联邦的" },
-                { en: "release", pos: "n./v.", zh: "释放，发布" },
-                { en: "criminal", pos: "n./adj.", zh: "罪犯；犯罪的" },
-                { en: "entry-level", pos: "adj.", zh: "初级的，入门级的" },
-                { en: "specialist", pos: "n.", zh: "专家" },
-                { en: "victim", pos: "n.", zh: "受害者，牺牲品" },
-                { en: "document", pos: "n.", zh: "文件，文档" },
-                // ---- 短语部分 (20) ----
-                { en: "due to", pos: "介词短语", zh: "由于，因为" },
-                { en: "be known as", pos: "动词短语", zh: "作为……而闻名/被称为" },
-                { en: "respond to", pos: "动词短语", zh: "对……作出回应" },
-                { en: "give away", pos: "动词短语", zh: "赠送；泄露；出卖" },
-                { en: "in addition", pos: "副词短语", zh: "此外，另外" },
-                { en: "pretend to", pos: "动词短语", zh: "假装……" },
-                { en: "be involved in", pos: "动词短语", zh: "卷入，参与" },
-                { en: "for free", pos: "副词短语", zh: "免费地" },
-                { en: "in advance", pos: "副词短语", zh: "提前，预先" },
-                { en: "rely on", pos: "动词短语", zh: "依赖，依靠" },
-                { en: "be in charge of", pos: "动词短语", zh: "负责，掌管" },
-                { en: "no longer", pos: "副词短语", zh: "不再" },
-                { en: "graduate from", pos: "动词短语", zh: "从……毕业" },
-                { en: "escape from", pos: "动词短语", zh: "从……逃离" },
-                { en: "apply for", pos: "动词短语", zh: "申请" },
-                { en: "ahead of", pos: "介词短语", zh: "在……前面；领先于" },
-                { en: "search for", pos: "动词短语", zh: "寻找，搜寻" },
-                { en: "run one's own company", pos: "动词短语", zh: "经营自己的公司" },
-                { en: "specialize in (doing) sth.", pos: "动词短语", zh: "专门从事（做）某事" },
-                { en: "be satisfied with", pos: "动词短语", zh: "对……感到满意" }
+                { en: "Mars", pos: "n.", zh: "火星" },
+                { en: "curiosity", pos: "n.", zh: "好奇心" },
+                { en: "rover", pos: "n.", zh: "探测车；漫游器" },
+                { en: "mission", pos: "n.", zh: "任务；使命" },
+                { en: "ordinary", pos: "adj.", zh: "普通的；平常的" },
+                { en: "simulate", pos: "v.", zh: "模拟；模仿" },
+                { en: "spin", pos: "v.", zh: "旋转" },
+                { en: "survive", pos: "v.", zh: "生存；存活" },
+                { en: "habitat", pos: "n.", zh: "栖息地；居住地" },
+                { en: "artificial", pos: "adj.", zh: "人造的；人工的" },
+                { en: "reaction", pos: "n.", zh: "反应" },
+                { en: "colonize", pos: "v.", zh: "殖民；建立殖民地" },
+                { en: "colonist", pos: "n.", zh: "殖民者；开拓者" },
+                { en: "donor", pos: "n.", zh: "捐赠者" },
+                { en: "select", pos: "v.", zh: "选择；挑选" },
+                { en: "applicant", pos: "n.", zh: "申请人" },
+                { en: "audience", pos: "n.", zh: "观众；听众" },
+                { en: "routine", pos: "n.", zh: "常规；惯例" },
+                { en: "atmosphere", pos: "n.", zh: "大气层；气氛" },
+                { en: "oxygen", pos: "n.", zh: "氧气" },
+                { en: "gravity", pos: "n.", zh: "重力；引力" },
+                { en: "weaken", pos: "v.", zh: "减弱；变弱" },
+                { en: "medication", pos: "n.", zh: "药物；药物治疗" },
+                { en: "passenger", pos: "n.", zh: "乘客；旅客" },
+                { en: "evaluate", pos: "v.", zh: "评估；评价" },
+                { en: "equipment", pos: "n.", zh: "设备；装备" },
+                { en: "joint", pos: "adj.", zh: "联合的；共同的" },
+                { en: "astonishing", pos: "adj.", zh: "令人惊讶的" },
+                { en: "poll", pos: "n.", zh: "民意调查；投票" },
+                { en: "assignment", pos: "n.", zh: "任务；作业" },
+                { en: "timeline", pos: "n.", zh: "时间表；时间线" },
+                { en: "orbit", pos: "n./v.", zh: "轨道；绕…轨道运行" },
+                { en: "planet", pos: "n.", zh: "行星" },
+                { en: "speculation", pos: "n.", zh: "推测；猜测" },
+                { en: "propose", pos: "v.", zh: "提议；建议" },
+                { en: "launch", pos: "n./v.", zh: "发射；发起" },
+                { en: "experiment", pos: "n./v.", zh: "实验；试验" },
+                { en: "establish", pos: "v.", zh: "建立；确立" },
+                { en: "drilling", pos: "n.", zh: "钻探；钻孔" },
+                { en: "astronaut", pos: "n.", zh: "宇航员" },
+                // ---- 短语和表达 (24) ----
+                { en: "billions of", pos: "countable/uncountable n.", zh: "数十亿的（后接可数/不可数名词）" },
+                { en: "count on (doing) sth. / sb.", pos: "v.", zh: "指望；依靠（做）某事/某人" },
+                { en: "vote for sb.", pos: "v.", zh: "投票支持某人" },
+                { en: "(small / large) amounts of", pos: "uncountable n.", zh: "（少量/大量）的（不可数名词）" },
+                { en: "go through over (years of training)", pos: "v.", zh: "经历（多年的训练）" },
+                { en: "over and over", pos: "adv.", zh: "一遍又一遍地；反复地" },
+                { en: "come up with", pos: "v.", zh: "想出；提出（主意、计划等）" },
+                { en: "put sth. / sb. in danger", pos: "v.", zh: "使某物/某人处于危险之中" },
+                { en: "go on (a mission / an adventure)", pos: "v.", zh: "继续（执行任务/进行冒险）" },
+                { en: "take place", pos: "v.", zh: "发生；举行" },
+                { en: "have contact with", pos: "v.", zh: "与……有接触/联系" },
+                { en: "in good physical condition", pos: "prep. phrase", zh: "身体状况良好" },
+                { en: "view sth. as ...", pos: "v.", zh: "把某物看作……" },
+                { en: "be capable of (doing) sth.", pos: "adj. phrase", zh: "有能力做某事" },
+                { en: "for the rest of their lives", pos: "prep. phrase", zh: "在他们的余生中" },
+                { en: "be based on", pos: "v.", zh: "基于；以……为基础" },
+                { en: "agree on sth.", pos: "v.", zh: "在某事上达成一致" },
+                { en: "leave for (a place)", pos: "v.", zh: "动身前往（某地）" },
+                { en: "stay away from sb.", pos: "v.", zh: "远离某人" },
+                { en: "be in good health", pos: "adj. phrase", zh: "身体健康" },
+                { en: "connect to", pos: "v.", zh: "连接到；与……联系" },
+                { en: "in order to", pos: "prep. phrase", zh: "为了……" },
+                { en: "be similar to", pos: "adj. phrase", zh: "与……相似" },
+                { en: "take off", pos: "v.", zh: "起飞；脱下；成功" }
             ];
 
             // ================================================================
             // 通用工具函数
             // ================================================================
             function getAllWords() {
-                return ALL_WORDS.concat(U2_WORDS);
+                return ALL_WORDS.concat(U3_WORDS);
             }
 
-            // 支持传入字符串（'U2'）或数字（1-12）
+            // 支持传入字符串（'U3'）或数字（1-12）
             function getWordsByRange(range) {
-                if (range === 'U2') return U2_WORDS;
+                if (range === 'U3') return U3_WORDS;
                 const num = typeof range === 'string' ? parseInt(range) : range;
                 if (isNaN(num) || num < 1 || num > 12) return [];
                 const start = (num - 1) * 40;
@@ -1692,7 +1696,7 @@
             }
 
             function getRangeLabel(range) {
-                if (range === 'U2') return 'U2题库';
+                if (range === 'U3') return 'U3题库';
                 const num = typeof range === 'string' ? parseInt(range) : range;
                 const start = (num - 1) * 40 + 1;
                 const end = Math.min(start + 39, 480);
@@ -1700,7 +1704,7 @@
             }
 
             console.log('480词总条目:', ALL_WORDS.length);
-            console.log('U2词条数:', U2_WORDS.length);
+            console.log('U3词条数:', U3_WORDS.length);
             console.log('influence 出现次数:', ALL_WORDS.filter(w => w.en === 'influence').length);
 
             // ================================================================
@@ -1712,7 +1716,7 @@
                 answered = false,
                 currentOptions = [],
                 currentTheme = "default",
-                currentRange = '1',           // 字符串，可为 'U2' 或 '1'~'12'
+                currentRange = '1',           // 字符串，可为 'U3' 或 '1'~'12'
                 currentRangeLabel = "题库1 (1-40)",
                 autoSpeakEnabled = false,
                 quizMode = "choice";
