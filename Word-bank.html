@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>背词器 · 480词+U3题库</title>
+    <title>背词器 · 480词+U3题库+记忆模式</title>
     <style>
         * {
             margin: 0;
@@ -306,7 +306,6 @@
             background: var(--gold);
             color: #1e2b3c;
         }
-        /* U3 按钮专属高亮样式 */
         .quiz-btn-u3 {
             border-color: #2196a6;
             color: #0d6e7a;
@@ -951,13 +950,149 @@
         .theme-charcoal .notebook-list::-webkit-scrollbar-thumb {
             background: var(--border);
         }
+
+        /* ===== 记忆模式专属样式 ===== */
+        .memory-container {
+            padding: clamp(14px, 2vw, 22px) clamp(14px, 2.5vw, 28px);
+        }
+        .memory-stats {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 1.5vw, 20px);
+            flex-wrap: wrap;
+            margin-bottom: clamp(12px, 1.5vw, 18px);
+        }
+        .memory-stat {
+            background: var(--opt-bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: clamp(4px, 0.6vw, 8px) clamp(10px, 1.5vw, 16px);
+            font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+            color: var(--text);
+            font-weight: 600;
+        }
+        .memory-card-area {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: clamp(20px, 3vw, 32px);
+            padding: clamp(24px, 4vw, 42px) clamp(16px, 2vw, 24px);
+            text-align: center;
+            margin-bottom: clamp(12px, 1.5vw, 18px);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .memory-word {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--word-start), var(--word-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+        .memory-pos {
+            font-size: clamp(0.85rem, 1.3vw, 1rem);
+            color: var(--footer);
+            margin-top: 4px;
+        }
+        .memory-hint {
+            margin-top: clamp(8px, 1vw, 14px);
+            font-size: clamp(0.7rem, 0.9vw, 0.82rem);
+            color: var(--footer);
+        }
+        .memory-self-rating {
+            display: flex;
+            gap: clamp(8px, 1vw, 14px);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: clamp(12px, 1.5vw, 18px);
+        }
+        .rating-btn {
+            flex: 1;
+            min-width: 90px;
+            border: none;
+            border-radius: 48px;
+            padding: clamp(12px, 1.5vw, 16px) clamp(8px, 1vw, 14px);
+            font-weight: 700;
+            font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: transform 0.15s, opacity 0.2s;
+            min-height: 48px;
+        }
+        .rating-btn:active { transform: scale(0.96); }
+        .rating-known {
+            background: var(--correct);
+            color: var(--text);
+            border: 2px solid var(--correct-border);
+        }
+        .rating-fuzzy {
+            background: var(--gold);
+            color: #1e2b3c;
+            border: 2px solid #d99a2b;
+        }
+        .rating-forgot {
+            background: var(--wrong);
+            color: var(--text);
+            border: 2px solid var(--wrong-border);
+        }
+        .memory-reveal-area {
+            background: var(--fb-bg);
+            border-radius: 40px;
+            padding: clamp(12px, 1.5vw, 18px) clamp(14px, 2vw, 22px);
+            margin-bottom: clamp(12px, 1.5vw, 18px);
+            text-align: center;
+            border-left: 4px solid var(--gold);
+            color: var(--text);
+            font-size: clamp(0.85rem, 1.2vw, 1rem);
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .memory-actions {
+            display: flex;
+            gap: clamp(8px, 1vw, 14px);
+            flex-wrap: wrap;
+        }
+        .memory-actions .next-btn {
+            flex: 1;
+            margin-top: 0;
+        }
+        .memory-queue-info {
+            text-align: center;
+            font-size: clamp(0.68rem, 0.9vw, 0.8rem);
+            color: var(--footer);
+            margin-top: clamp(10px, 1.2vw, 14px);
+        }
+        .memory-empty {
+            text-align: center;
+            padding: clamp(24px, 4vw, 40px);
+            color: var(--text);
+            font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+            line-height: 1.7;
+        }
+        .memory-reset-btn {
+            background: #c44f4f;
+            border: none;
+            padding: clamp(8px, 1vw, 12px) clamp(16px, 2vw, 24px);
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: clamp(0.75rem, 1vw, 0.85rem);
+            color: white;
+            cursor: pointer;
+            margin-top: clamp(10px, 1.5vw, 16px);
+            touch-action: manipulation;
+            min-height: 40px;
+        }
     </style>
 </head>
 <body class="theme-default">
     <!-- ===== 首页 ===== -->
     <div id="startScreen" class="screen start-card">
         <div class="logo">📚 背词器</div>
-        <div class="sub">480词 + U3题库 · 可选发音人 · 自动朗读</div>
+        <div class="sub">480词 + U3题库 · 可选发音人 · 自动朗读 · 记忆模式</div>
         <div class="option-group">
             <div class="group-title">📖 选择题库范围</div>
             <div class="range-grid" id="quizRangeSelector">
@@ -989,6 +1124,7 @@
                 <div data-mode="choice" class="quiz-btn active">🔤 选择题</div>
                 <div data-mode="input" class="quiz-btn">⌨️ 输入中文</div>
                 <div data-mode="match" class="quiz-btn">🔗 配对模式</div>
+                <div data-mode="memory" class="quiz-btn">🧠 记忆模式</div>
             </div>
         </div>
         <div class="option-group">
@@ -1035,7 +1171,7 @@
         <button class="start-btn" id="startGameBtn">✨ 开始学习 ✨</button>
         <button class="notebook-btn" id="openNotebookBtn">📖 单词本</button>
         <button class="wrongbook-btn" id="openWrongBookBtn">📕 错题本</button>
-        <footer style="margin-top:clamp(12px,2vw,20px);">🎧 点击单词发声 · 6种主题 · U3+12题库 · 配对模式</footer>
+        <footer style="margin-top:clamp(12px,2vw,20px);">🎧 点击单词发声 · 6种主题 · U3+12题库 · 配对模式 · 记忆模式</footer>
     </div>
 
     <!-- ===== 游戏界面 ===== -->
@@ -1085,7 +1221,27 @@
                 <button class="next-btn" id="matchNextBtn" disabled>➡ 下一回合</button>
             </div>
         </div>
-        <footer>📚 U3 + 12题库 · 适配手机/电脑</footer>
+        <div id="memoryGameArea" class="hide">
+            <div class="memory-container">
+                <div class="memory-stats" id="memoryStats"></div>
+                <div class="memory-card-area" id="memoryCardArea">
+                    <div class="memory-word" id="memoryWord">Mars</div>
+                    <div class="memory-pos" id="memoryPos">(n.)</div>
+                    <div class="memory-hint" id="memoryHint">🔊 点击卡片 · 聆听发音</div>
+                </div>
+                <div class="memory-reveal-area" id="memoryRevealArea" style="display:none;"></div>
+                <div class="memory-self-rating" id="memorySelfRating" style="display:none;">
+                    <button class="rating-btn rating-known" id="ratingKnownBtn">✅ 认识</button>
+                    <button class="rating-btn rating-fuzzy" id="ratingFuzzyBtn">🤔 模糊</button>
+                    <button class="rating-btn rating-forgot" id="ratingForgotBtn">❌ 忘记了</button>
+                </div>
+                <div class="memory-actions" id="memoryActions">
+                    <button class="next-btn" id="memoryPrimaryBtn">显示答案</button>
+                </div>
+                <div class="memory-queue-info" id="memoryQueueInfo"></div>
+            </div>
+        </div>
+        <footer>📚 U3 + 12题库 · 适配手机/电脑 · 记忆模式</footer>
     </div>
 
     <!-- ===== 单词本 ===== -->
@@ -1685,7 +1841,6 @@
                 return ALL_WORDS.concat(U3_WORDS);
             }
 
-            // 支持传入字符串（'U3'）或数字（1-12）
             function getWordsByRange(range) {
                 if (range === 'U3') return U3_WORDS;
                 const num = typeof range === 'string' ? parseInt(range) : range;
@@ -1703,10 +1858,6 @@
                 return `题库${num} (${start}-${end})`;
             }
 
-            console.log('480词总条目:', ALL_WORDS.length);
-            console.log('U3词条数:', U3_WORDS.length);
-            console.log('influence 出现次数:', ALL_WORDS.filter(w => w.en === 'influence').length);
-
             // ================================================================
             // 全局状态
             // ================================================================
@@ -1716,7 +1867,7 @@
                 answered = false,
                 currentOptions = [],
                 currentTheme = "default",
-                currentRange = '1',           // 字符串，可为 'U3' 或 '1'~'12'
+                currentRange = '1',
                 currentRangeLabel = "题库1 (1-40)",
                 autoSpeakEnabled = false,
                 quizMode = "choice";
@@ -1729,6 +1880,26 @@
                 matchSelectedId = null,
                 matchPairedCount = 0,
                 matchTotalCount = 0;
+
+            // ===== 记忆模式状态 =====
+            const MEMORY_STORAGE_KEY = 'word_bank_memory_v1';
+            const MEMORY_INTERVALS = [
+                20 * 60 * 1000,          // L0: 20分钟
+                12 * 60 * 60 * 1000,     // L1: 12小时
+                1 * 24 * 60 * 60 * 1000, // L2: 1天
+                2 * 24 * 60 * 60 * 1000, // L3: 2天
+                4 * 24 * 60 * 60 * 1000, // L4: 4天
+                7 * 24 * 60 * 60 * 1000, // L5: 7天
+                15 * 24 * 60 * 60 * 1000 // L6: 15天
+            ];
+            const MEMORY_MAX_LEVEL = 7;
+            const MEMORY_CONSECUTIVE_REQUIRED = 3;
+
+            let memoryStore = {};
+            let memoryQueue = [];
+            let memoryCurrentWord = null;
+            let memorySessionCorrect = 0;
+            let memorySessionTotal = 0;
 
             const $ = document.getElementById.bind(document);
             const startScreen = $('startScreen'),
@@ -1764,7 +1935,20 @@
                 matchLeftColumn = $('matchLeftColumn'),
                 matchRightColumn = $('matchRightColumn'),
                 matchFeedbackMsg = $('matchFeedbackMsg'),
-                matchNextBtn = $('matchNextBtn');
+                matchNextBtn = $('matchNextBtn'),
+                memoryGameArea = $('memoryGameArea'),
+                memoryStats = $('memoryStats'),
+                memoryCardArea = $('memoryCardArea'),
+                memoryWord = $('memoryWord'),
+                memoryPos = $('memoryPos'),
+                memoryHint = $('memoryHint'),
+                memoryRevealArea = $('memoryRevealArea'),
+                memorySelfRating = $('memorySelfRating'),
+                ratingKnownBtn = $('ratingKnownBtn'),
+                ratingFuzzyBtn = $('ratingFuzzyBtn'),
+                ratingForgotBtn = $('ratingForgotBtn'),
+                memoryActions = $('memoryActions'),
+                memoryQueueInfo = $('memoryQueueInfo');
 
             // ----- 语音 -----
             function speakWord(text) {
@@ -1829,8 +2013,8 @@
             });
             refreshVoicesBtn?.addEventListener('click', () => {
                 loadVoices();
-                if (quizMode !== 'match') feedbackMsgDiv.innerHTML = '🔄 正在刷新语音列表...';
-                setTimeout(() => { if (quizMode !== 'match') feedbackMsgDiv.innerHTML = '🤔 选择一个释义～'; }, 1500);
+                if (quizMode !== 'match' && quizMode !== 'memory') feedbackMsgDiv.innerHTML = '🔄 正在刷新语音列表...';
+                setTimeout(() => { if (quizMode !== 'match' && quizMode !== 'memory') feedbackMsgDiv.innerHTML = '🤔 选择一个释义～'; }, 1500);
             });
 
             // ----- 工具函数 -----
@@ -1875,7 +2059,229 @@
                 return html + '</div>';
             }
 
-            // ----- 配对模式 -----
+            // ================================================================
+            // 记忆模式：持久化与调度
+            // ================================================================
+            function memoryWordKey(word) {
+                return currentRange + '::' + word.en;
+            }
+
+            function loadMemoryStore() {
+                try {
+                    const raw = localStorage.getItem(MEMORY_STORAGE_KEY);
+                    if (raw) {
+                        memoryStore = JSON.parse(raw) || {};
+                    } else {
+                        memoryStore = {};
+                    }
+                } catch (e) {
+                    memoryStore = {};
+                }
+            }
+
+            function saveMemoryStore() {
+                try {
+                    localStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(memoryStore));
+                } catch (e) {}
+            }
+
+            function getMemoryState(word) {
+                const key = memoryWordKey(word);
+                if (!memoryStore[key]) {
+                    memoryStore[key] = {
+                        level: 0,
+                        consecutive: 0,
+                        dueAt: 0,
+                        graduated: false
+                    };
+                }
+                return memoryStore[key];
+            }
+
+            function setMemoryState(word, state) {
+                memoryStore[memoryWordKey(word)] = state;
+                saveMemoryStore();
+            }
+
+            function scheduleWord(word, rating) {
+                const state = getMemoryState(word);
+                const now = Date.now();
+                if (rating === 'forgot') {
+                    state.consecutive = 0;
+                    state.level = Math.max(0, state.level - 1);
+                } else if (rating === 'fuzzy') {
+                    state.consecutive = 0;
+                } else { // known
+                    state.consecutive = (state.consecutive || 0) + 1;
+                    if (state.consecutive >= MEMORY_CONSECUTIVE_REQUIRED) {
+                        state.level = (state.level || 0) + 1;
+                        state.consecutive = 0;
+                        if (state.level >= MEMORY_MAX_LEVEL) {
+                            state.graduated = true;
+                            state.dueAt = Infinity;
+                            setMemoryState(word, state);
+                            return state;
+                        }
+                    }
+                }
+                if (!state.graduated) {
+                    const interval = MEMORY_INTERVALS[Math.min(state.level, MEMORY_INTERVALS.length - 1)];
+                    state.dueAt = now + interval;
+                }
+                setMemoryState(word, state);
+                return state;
+            }
+
+            function buildMemoryQueue(words) {
+                const now = Date.now();
+                const due = [];
+                const fresh = [];
+                words.forEach(w => {
+                    const state = getMemoryState(w);
+                    if (state.graduated) return;
+                    if (state.dueAt && state.dueAt <= now) {
+                        due.push(w);
+                    } else if (!state.dueAt) {
+                        fresh.push(w);
+                    }
+                });
+                due.sort((a, b) => getMemoryState(a).dueAt - getMemoryState(b).dueAt);
+                return due.concat(fresh);
+            }
+
+            function memoryCountStats(words) {
+                let graduated = 0, learning = 0, due = 0, fresh = 0;
+                const now = Date.now();
+                words.forEach(w => {
+                    const s = getMemoryState(w);
+                    if (s.graduated) { graduated++; return; }
+                    if (!s.dueAt) { fresh++; return; }
+                    if (s.dueAt <= now) { due++; }
+                    learning++;
+                });
+                return { graduated, learning, due, fresh };
+            }
+
+            function renderMemoryStats() {
+                if (!memoryStats) return;
+                const words = getWordsByRange(currentRange);
+                const s = memoryCountStats(words);
+                memoryStats.innerHTML = `
+                    <div class="memory-stat">📖 总词 ${words.length}</div>
+                    <div class="memory-stat">🎓 毕业 ${s.graduated}</div>
+                    <div class="memory-stat">📚 学习中 ${s.learning}</div>
+                    <div class="memory-stat">⏰ 到期 ${s.due}</div>
+                    <div class="memory-stat">🌱 新词 ${s.fresh}</div>
+                `;
+            }
+
+            function renderMemoryQueueInfo() {
+                if (!memoryQueueInfo) return;
+                const remaining = memoryQueue.length;
+                const idx = memoryCurrentWord ? memoryQueue.indexOf(memoryCurrentWord) : -1;
+                const pos = idx >= 0 ? idx + 1 : 0;
+                memoryQueueInfo.textContent = memoryQueue.length
+                    ? `队列剩余 ${remaining} 词${pos ? ' · 当前第 ' + pos + ' 个' : ''} · 本次已答 ${memorySessionCorrect}/${memorySessionTotal}`
+                    : '队列已清空';
+            }
+
+            function startMemorySession(words) {
+                memoryQueue = buildMemoryQueue(words);
+                memorySessionCorrect = 0;
+                memorySessionTotal = 0;
+                memoryCurrentWord = null;
+                renderMemoryStats();
+                if (memoryQueue.length === 0) {
+                    renderMemoryEmpty();
+                    return;
+                }
+                memoryNextWord();
+            }
+
+            function renderMemoryEmpty() {
+                memoryCardArea.innerHTML = `<div class="memory-empty">🎉 当前没有到期或新词！<br>所有单词要么已毕业，要么还在记忆间隔中。<br>可以稍后再来，或点击「重置记忆数据」重新开始。</div>`;
+                memorySelfRating.style.display = 'none';
+                memoryRevealArea.style.display = 'none';
+                memoryActions.innerHTML = `<button class="memory-reset-btn" id="memoryResetBtn">🔄 重置本范围记忆数据</button>`;
+                const resetBtn = document.getElementById('memoryResetBtn');
+                if (resetBtn) resetBtn.addEventListener('click', () => {
+                    const words = getWordsByRange(currentRange);
+                    words.forEach(w => { delete memoryStore[memoryWordKey(w)]; });
+                    saveMemoryStore();
+                    startMemorySession(getWordsByRange(currentRange));
+                });
+                memoryQueueInfo.textContent = '无到期词';
+            }
+
+            function memoryNextWord() {
+                if (memoryQueue.length === 0) {
+                    memoryCurrentWord = null;
+                    memoryCardArea.innerHTML = `<div class="memory-empty">🎉 本次记忆队列完成！<br>答对 ${memorySessionCorrect}/${memorySessionTotal} 词。<br>已按记忆间隔安排下次复习。</div>`;
+                    memorySelfRating.style.display = 'none';
+                    memoryRevealArea.style.display = 'none';
+                    memoryActions.innerHTML = `<button class="memory-reset-btn" id="memoryResetBtn">🔄 重置本范围记忆数据</button>`;
+                    const resetBtn = document.getElementById('memoryResetBtn');
+                    if (resetBtn) resetBtn.addEventListener('click', () => {
+                        const words = getWordsByRange(currentRange);
+                        words.forEach(w => { delete memoryStore[memoryWordKey(w)]; });
+                        saveMemoryStore();
+                        startMemorySession(getWordsByRange(currentRange));
+                    });
+                    renderMemoryStats();
+                    renderMemoryQueueInfo();
+                    return;
+                }
+                memoryCurrentWord = memoryQueue[0];
+                renderMemoryCard();
+            }
+
+            function renderMemoryCard() {
+                if (!memoryCurrentWord) return;
+                const word = memoryCurrentWord;
+                memoryWord.textContent = word.en;
+                memoryPos.textContent = `(${word.pos})`;
+                memoryHint.textContent = '🔊 点击卡片 · 聆听发音';
+                memoryCardArea.style.display = '';
+                memoryRevealArea.style.display = 'none';
+                memorySelfRating.style.display = 'none';
+                memoryActions.innerHTML = `<button class="next-btn" id="memoryShowBtn">显示答案</button>`;
+                const showBtn = document.getElementById('memoryShowBtn');
+                if (showBtn) showBtn.addEventListener('click', memoryReveal);
+                renderMemoryQueueInfo();
+                if (autoSpeakEnabled) speakWord(word.en);
+            }
+
+            function memoryReveal() {
+                if (!memoryCurrentWord) return;
+                const word = memoryCurrentWord;
+                memoryRevealArea.style.display = '';
+                memoryRevealArea.innerHTML = `📖 <strong>${word.zh}</strong> <span style="color:var(--footer);font-size:0.85em;">(${word.pos})</span>`;
+                memorySelfRating.style.display = '';
+                memoryActions.innerHTML = '';
+            }
+
+            function memorySelfRate(rating) {
+                if (!memoryCurrentWord) return;
+                const word = memoryCurrentWord;
+                memorySessionTotal++;
+                if (rating === 'known') {
+                    memorySessionCorrect++;
+                } else if (rating === 'forgot') {
+                    currentSessionMistakes.push(word.en);
+                    mistakeMap.set(word.en, (mistakeMap.get(word.en) || 0) + 1);
+                }
+                scheduleWord(word, rating);
+                memoryQueue.shift();
+                if (rating === 'forgot') {
+                    memoryQueue.push(word);
+                }
+                renderMemoryStats();
+                memoryNextWord();
+            }
+
+            // ================================================================
+            // 配对模式
+            // ================================================================
             function startMatchRound() {
                 if (!matchWords.length) {
                     matchRoundInfo.textContent = '🎉 所有单词已配对完毕！';
@@ -1944,7 +2350,9 @@
                 }
             }
 
-            // ----- 渲染游戏 -----
+            // ================================================================
+            // 渲染游戏（选择题/输入模式）
+            // ================================================================
             function renderGame() {
                 if (currentIndex >= currentSequence.length) {
                     currentWordEl.textContent = "🎉 通关 🎉";
@@ -2105,13 +2513,23 @@
                 if (quizMode === 'match') {
                     standardGameArea.classList.add('hide');
                     matchGameArea.classList.remove('hide');
+                    memoryGameArea.classList.add('hide');
                     matchWords = [...words];
                     progressTextSpan.textContent = `${currentRangeLabel} · 配对模式`;
                     scoreTextSpan.textContent = '✅ 答对: 0';
                     startMatchRound();
+                } else if (quizMode === 'memory') {
+                    standardGameArea.classList.add('hide');
+                    matchGameArea.classList.add('hide');
+                    memoryGameArea.classList.remove('hide');
+                    progressTextSpan.textContent = `${currentRangeLabel} · 记忆模式`;
+                    scoreTextSpan.textContent = '🧠 记忆模式';
+                    loadMemoryStore();
+                    startMemorySession(words);
                 } else {
                     standardGameArea.classList.remove('hide');
                     matchGameArea.classList.add('hide');
+                    memoryGameArea.classList.add('hide');
                     renderGame();
                 }
                 startScreen.classList.add('hide');
@@ -2215,6 +2633,14 @@
             closeNotebookBtn.addEventListener('click', closeNotebook);
             openWrongBookBtn.addEventListener('click', openWrongbook);
             closeWrongBookBtn.addEventListener('click', closeWrongbook);
+
+            // 记忆模式事件
+            memoryCardArea.addEventListener('click', () => {
+                if (memoryCurrentWord) speakWord(memoryCurrentWord.en);
+            });
+            ratingKnownBtn.addEventListener('click', () => memorySelfRate('known'));
+            ratingFuzzyBtn.addEventListener('click', () => memorySelfRate('fuzzy'));
+            ratingForgotBtn.addEventListener('click', () => memorySelfRate('forgot'));
 
             document.querySelectorAll('#themeSelectorStart .theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b
                 .dataset.theme)));
